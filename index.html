@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Loader</title>
+  <style>
+    /* Full-screen container */
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #111;
+      overflow: hidden;
+      font-family: sans-serif;
+    }
+
+    /* Loading message */
+    #loading {
+      position: absolute;
+      color: #fff;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    /* Image styling */
+    #myImage {
+      display: none;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain; /* keep aspect ratio */
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">Loading your image, please wait...</div>
+  <img id="myImage" src="./Gemini_Generated_Image_gbzhbwgbzhbwgbzh.png" alt="Full Size Image">
+
+  <script>
+    const img = document.getElementById('myImage');
+    const loading = document.getElementById('loading');
+
+    const minDelay = 3000; // 3 seconds
+    const startTime = new Date().getTime();
+
+    img.onload = () => {
+      const elapsed = new Date().getTime() - startTime;
+      const remaining = minDelay - elapsed;
+
+      setTimeout(() => {
+        loading.style.display = 'none';
+        img.style.display = 'block';
+      }, remaining > 0 ? remaining : 0);
+    };
+  </script>
+</body>
+</html>
